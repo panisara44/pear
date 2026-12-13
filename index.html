@@ -11,18 +11,27 @@
             box-sizing: border-box;
         }
 
+        html {
+            width: 100%;
+            overflow-x: hidden;
+        }
+
         body {
             margin: 0;
             padding: 20px;
+            width: 100%;
+            max-width: 100%;
             font-family: Arial, sans-serif;
             background: #f3f6fb;
             color: #263445;
+            overflow-x: hidden;
         }
 
         .container {
             width: 100%;
             max-width: 1100px;
             margin: auto;
+            min-width: 0;
         }
 
         header {
@@ -50,6 +59,7 @@
             border-radius: 12px;
             margin-bottom: 20px;
             box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            min-width: 0;
         }
 
         .form-card h2 {
@@ -71,10 +81,11 @@
 
         .form-group input {
             width: 100%;
+            min-width: 0;
             padding: 12px;
             border: 1px solid #cbd5e1;
             border-radius: 8px;
-            font-size: 14px;
+            font-size: 16px;
             outline: none;
         }
 
@@ -103,17 +114,33 @@
             color: #dc2626;
         }
 
+        button {
+            border: none;
+            background: #2563eb;
+            color: white;
+            padding: 11px 16px;
+            min-height: 44px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        button:hover {
+            filter: brightness(0.93);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
         .save-button {
             background: #16a34a;
         }
 
         .save-button:hover {
             background: #15803d;
-        }
-
-        .save-button:disabled {
-            background: #94a3b8;
-            cursor: not-allowed;
         }
 
         .toolbar {
@@ -130,22 +157,9 @@
             font-weight: bold;
         }
 
-        button {
-            border: none;
-            background: #2563eb;
-            color: white;
-            padding: 11px 20px;
-            border-radius: 8px;
-            font-size: 14px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #1d4ed8;
-        }
-
         .table-card {
             width: 100%;
+            min-width: 0;
             background: white;
             border-radius: 12px;
             padding: 12px;
@@ -154,7 +168,7 @@
 
         .table-wrapper {
             width: 100%;
-            overflow-x: auto;
+            min-width: 0;
         }
 
         table {
@@ -164,11 +178,12 @@
         }
 
         th, td {
-            padding: 13px 8px;
+            padding: 12px 7px;
             text-align: left;
             border-bottom: 1px solid #e5e7eb;
             overflow-wrap: anywhere;
-            font-size: 14px;
+            word-break: break-word;
+            font-size: 13px;
         }
 
         th {
@@ -176,11 +191,12 @@
             color: #1e40af;
         }
 
-        th:nth-child(1) { width: 8%; }
-        th:nth-child(2) { width: 23%; }
-        th:nth-child(3) { width: 22%; }
-        th:nth-child(4) { width: 17%; }
-        th:nth-child(5) { width: 30%; }
+        th:nth-child(1) { width: 6%; }
+        th:nth-child(2) { width: 16%; }
+        th:nth-child(3) { width: 16%; }
+        th:nth-child(4) { width: 12%; }
+        th:nth-child(5) { width: 20%; }
+        th:nth-child(6) { width: 30%; }
 
         tr:hover {
             background: #f8fafc;
@@ -203,6 +219,31 @@
         .returned {
             background: #dcfce7;
             color: #166534;
+        }
+
+        /* ปุ่มจัดการรายการ */
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .action-buttons button {
+            min-height: 44px;
+            padding: 8px 10px;
+            font-size: 12px;
+        }
+
+        .edit-button {
+            background: #2563eb;
+        }
+
+        .return-button {
+            background: #16a34a;
+        }
+
+        .delete-button {
+            background: #dc2626;
         }
 
         .error-panel {
@@ -228,17 +269,87 @@
             margin-top: 12px;
         }
 
-        @media (max-width: 700px) {
+        /* การ์ดสำหรับหน้าจอแคบ */
+        .borrow-cards {
+            display: none;
+            width: 100%;
+            min-width: 0;
+        }
+
+        .borrow-card {
+            width: 100%;
+            min-width: 0;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            overflow-wrap: anywhere;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .borrow-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .card-id {
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .card-info {
+            display: grid;
+            grid-template-columns: 90px minmax(0, 1fr);
+            gap: 9px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            align-items: start;
+        }
+
+        .card-label {
+            color: #64748b;
+            font-weight: bold;
+        }
+
+        .card-value {
+            min-width: 0;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .card-actions {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 16px;
+            padding-top: 13px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .card-actions button {
+            width: 100%;
+            min-width: 0;
+            min-height: 44px;
+            padding: 8px 4px;
+            font-size: 13px;
+            white-space: normal;
+        }
+
+        .card-empty {
+            text-align: center;
+            padding: 30px 12px;
+            color: #64748b;
+        }
+
+        /* iPad และหน้าจอขนาดกลาง */
+        @media (min-width: 701px) and (max-width: 1024px) {
             body {
-                padding: 12px;
+                padding: 16px;
             }
 
             header {
-                padding: 18px;
-            }
-
-            header h1 {
-                font-size: 20px;
+                padding: 20px;
             }
 
             th, td {
@@ -246,19 +357,112 @@
                 font-size: 12px;
             }
 
-            .table-card {
-                padding: 6px;
+            .action-buttons {
+                gap: 4px;
             }
 
-            button {
-                padding: 10px 14px;
+            .action-buttons button {
+                padding: 7px 6px;
+                font-size: 11px;
             }
         }
 
-        @media (max-width: 420px) {
-            th, td {
-                padding: 8px 3px;
-                font-size: 11px;
+        /* เปลี่ยนตารางเป็นการ์ดเมื่อจอแคบกว่า 700px */
+        @media (max-width: 700px) {
+            body {
+                padding: 12px;
+            }
+
+            header {
+                padding: 18px;
+                border-radius: 12px;
+            }
+
+            header h1 {
+                font-size: 20px;
+                line-height: 1.4;
+            }
+
+            header p {
+                line-height: 1.5;
+            }
+
+            .form-card {
+                padding: 15px;
+            }
+
+            .form-card h2 {
+                font-size: 17px;
+            }
+
+            .toolbar {
+                align-items: stretch;
+            }
+
+            .count {
+                font-size: 14px;
+                align-self: center;
+            }
+
+            .toolbar button {
+                width: 100%;
+            }
+
+            .table-card {
+                padding: 10px;
+            }
+
+            .table-wrapper {
+                display: none;
+            }
+
+            .borrow-cards {
+                display: block;
+            }
+
+            .updated {
+                line-height: 1.5;
+            }
+        }
+
+        /* หน้าจอแคบมาก เช่น iPhone และ Split View */
+        @media (max-width: 380px) {
+            body {
+                padding: 8px;
+            }
+
+            header {
+                padding: 15px;
+            }
+
+            header h1 {
+                font-size: 18px;
+            }
+
+            .form-card {
+                padding: 12px;
+            }
+
+            .table-card {
+                padding: 7px;
+            }
+
+            .borrow-card {
+                padding: 12px;
+            }
+
+            .card-info {
+                grid-template-columns: 78px minmax(0, 1fr);
+                font-size: 13px;
+            }
+
+            .card-actions {
+                gap: 5px;
+            }
+
+            .card-actions button {
+                font-size: 12px;
+                padding: 6px 2px;
             }
         }
     </style>
@@ -331,6 +535,8 @@
     </div>
 
     <div class="table-card">
+
+        <!-- ตารางสำหรับจอกว้าง -->
         <div class="table-wrapper">
             <table>
                 <thead>
@@ -340,12 +546,13 @@
                         <th>ผู้ยืม</th>
                         <th>สถานะ</th>
                         <th>วันที่ยืม</th>
+                        <th>จัดการ</th>
                     </tr>
                 </thead>
 
                 <tbody id="borrowTable">
                     <tr>
-                        <td colspan="5" class="loading">
+                        <td colspan="6" class="loading">
                             กำลังโหลดข้อมูล...
                         </td>
                     </tr>
@@ -353,7 +560,13 @@
             </table>
         </div>
 
+        <!-- การ์ดสำหรับจอแคบ -->
+        <div id="borrowCards" class="borrow-cards">
+            <div class="card-empty">กำลังโหลดข้อมูล...</div>
+        </div>
+
         <div id="updated" class="updated"></div>
+
     </div>
 
 </div>
@@ -417,13 +630,11 @@
         const formMessage = document.getElementById("formMessage");
         const saveButton = document.getElementById("saveButton");
 
-        // ล้างข้อความเตือนเดิม
         itemError.style.display = "none";
         borrowerError.style.display = "none";
         formMessage.textContent = "";
         formMessage.className = "form-message";
 
-        // ตรวจสอบข้อมูล
         let valid = true;
 
         if (!item) {
@@ -436,9 +647,7 @@
             valid = false;
         }
 
-        if (!valid) {
-            return;
-        }
+        if (!valid) return;
 
         saveButton.disabled = true;
         saveButton.textContent = "กำลังบันทึก...";
@@ -470,14 +679,12 @@
                 );
             }
 
-            // บันทึกสำเร็จ
             document.getElementById("borrowForm").reset();
 
             formMessage.textContent = "บันทึกข้อมูลสำเร็จ!";
             formMessage.className =
                 "form-message success-message";
 
-            // โหลดรายการใหม่
             await loadBorrowData();
 
         } catch (error) {
@@ -495,14 +702,216 @@
         }
     }
 
-    // เชื่อมฟอร์มกับฟังก์ชันบันทึก
     document.getElementById("borrowForm").addEventListener(
         "submit",
         saveBorrowData
     );
 
+    // สร้างปุ่มจัดการรายการ
+    function createActionButtons(id) {
+        const safeId = escapeHTML(id);
+
+        return `
+            <div class="action-buttons">
+                <button
+                    type="button"
+                    class="edit-button"
+                    data-action="edit"
+                    data-id="${safeId}">
+                    แก้ไข
+                </button>
+
+                <button
+                    type="button"
+                    class="return-button"
+                    data-action="return"
+                    data-id="${safeId}">
+                    คืนแล้ว
+                </button>
+
+                <button
+                    type="button"
+                    class="delete-button"
+                    data-action="delete"
+                    data-id="${safeId}">
+                    ลบ
+                </button>
+            </div>
+        `;
+    }
+
+    // สร้างการ์ดรายการยืม
+    function createBorrowCard(item) {
+        const status = String(item.status ?? "");
+        const statusClass =
+            status === "คืนแล้ว" ? "returned" : "borrowed";
+
+        return `
+            <div class="borrow-card">
+
+                <div class="card-id">
+                    รายการ ID: ${escapeHTML(item.id)}
+                </div>
+
+                <div class="card-info">
+                    <div class="card-label">ของที่ยืม</div>
+                    <div class="card-value">
+                        ${escapeHTML(item.item)}
+                    </div>
+                </div>
+
+                <div class="card-info">
+                    <div class="card-label">ผู้ยืม</div>
+                    <div class="card-value">
+                        ${escapeHTML(item.borrower)}
+                    </div>
+                </div>
+
+                <div class="card-info">
+                    <div class="card-label">สถานะ</div>
+                    <div class="card-value">
+                        <span class="status ${statusClass}">
+                            ${escapeHTML(status)}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="card-info">
+                    <div class="card-label">วันที่ยืม</div>
+                    <div class="card-value">
+                        ${formatDate(item.created_at)}
+                    </div>
+                </div>
+
+                <div class="card-actions">
+                    <button
+                        type="button"
+                        class="edit-button"
+                        data-action="edit"
+                        data-id="${escapeHTML(item.id)}">
+                        แก้ไข
+                    </button>
+
+                    <button
+                        type="button"
+                        class="return-button"
+                        data-action="return"
+                        data-id="${escapeHTML(item.id)}"
+                        ${status === "คืนแล้ว" ? "disabled" : ""}>
+                        คืนแล้ว
+                    </button>
+
+                    <button
+                        type="button"
+                        class="delete-button"
+                        data-action="delete"
+                        data-id="${escapeHTML(item.id)}">
+                        ลบ
+                    </button>
+                </div>
+
+            </div>
+        `;
+    }
+
+    // แก้ไขข้อมูล / คืนอุปกรณ์ / ลบข้อมูล
+    async function updateBorrowData(id, values, method = "PATCH") {
+        const response = await fetch(
+            `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=eq.${encodeURIComponent(id)}`,
+            {
+                method: method,
+                headers: {
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": `Bearer ${SUPABASE_KEY}`,
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                    "Prefer": "return=minimal"
+                },
+                ...(method !== "DELETE"
+                    ? { body: JSON.stringify(values) }
+                    : {})
+            }
+        );
+
+        if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(
+                `HTTP ${response.status}: ${errorText}`
+            );
+        }
+    }
+
+    // จัดการปุ่มทั้งในตารางและการ์ด
+    async function handleBorrowAction(action, id) {
+        try {
+            if (action === "edit") {
+                const newItem = prompt("แก้ไขชื่ออุปกรณ์");
+                if (newItem === null) return;
+
+                const newBorrower = prompt("แก้ไขชื่อผู้ยืม");
+                if (newBorrower === null) return;
+
+                if (!newItem.trim() || !newBorrower.trim()) {
+                    alert("กรุณากรอกข้อมูลให้ครบทั้งสองช่อง");
+                    return;
+                }
+
+                await updateBorrowData(id, {
+                    item: newItem.trim(),
+                    borrower: newBorrower.trim()
+                });
+
+                alert("แก้ไขข้อมูลสำเร็จ");
+            }
+
+            else if (action === "return") {
+                if (!confirm("ยืนยันการคืนอุปกรณ์รายการนี้หรือไม่?")) {
+                    return;
+                }
+
+                await updateBorrowData(id, {
+                    status: "คืนแล้ว"
+                });
+
+                alert("บันทึกการคืนอุปกรณ์สำเร็จ");
+            }
+
+            else if (action === "delete") {
+                if (!confirm("ยืนยันการลบรายการนี้หรือไม่?")) {
+                    return;
+                }
+
+                await updateBorrowData(id, null, "DELETE");
+
+                alert("ลบรายการสำเร็จ");
+            }
+
+            await loadBorrowData();
+
+        } catch (error) {
+            console.error("Action Error:", error);
+            showError("ไม่สามารถดำเนินการได้: " + error.message);
+        }
+    }
+
+    // ใช้ event delegation สำหรับปุ่มในตารางและการ์ด
+    document.addEventListener("click", function(event) {
+        const button = event.target.closest("button[data-action]");
+
+        if (!button || button.disabled) return;
+
+        const action = button.dataset.action;
+        const id = button.dataset.id;
+
+        if (id !== undefined) {
+            handleBorrowAction(action, id);
+        }
+    });
+
+    // โหลดข้อมูลจาก Supabase
     async function loadBorrowData() {
         const tbody = document.getElementById("borrowTable");
+        const cards = document.getElementById("borrowCards");
         const count = document.getElementById("totalCount");
         const updated = document.getElementById("updated");
 
@@ -510,10 +919,14 @@
 
         tbody.innerHTML = `
             <tr>
-                <td colspan="5" class="loading">
+                <td colspan="6" class="loading">
                     กำลังโหลดข้อมูล...
                 </td>
             </tr>
+        `;
+
+        cards.innerHTML = `
+            <div class="card-empty">กำลังโหลดข้อมูล...</div>
         `;
 
         try {
@@ -557,12 +970,20 @@
             if (allData.length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="5" class="empty">
+                        <td colspan="6" class="empty">
                             ยังไม่มีข้อมูลการยืมอุปกรณ์
                         </td>
                     </tr>
                 `;
+
+                cards.innerHTML = `
+                    <div class="card-empty">
+                        ยังไม่มีข้อมูลการยืมอุปกรณ์
+                    </div>
+                `;
+
             } else {
+                // แสดงข้อมูลในตารางสำหรับจอกว้าง
                 tbody.innerHTML = allData.map(item => {
                     const status = String(item.status ?? "");
                     const statusClass =
@@ -579,8 +1000,14 @@
                                 </span>
                             </td>
                             <td>${formatDate(item.created_at)}</td>
+                            <td>${createActionButtons(item.id)}</td>
                         </tr>
                     `;
+                }).join("");
+
+                // แสดงข้อมูลเป็นการ์ดสำหรับจอแคบ
+                cards.innerHTML = allData.map(item => {
+                    return createBorrowCard(item);
                 }).join("");
             }
 
@@ -593,10 +1020,16 @@
 
             tbody.innerHTML = `
                 <tr>
-                    <td colspan="5" class="empty">
+                    <td colspan="6" class="empty">
                         ไม่สามารถโหลดข้อมูลได้
                     </td>
                 </tr>
+            `;
+
+            cards.innerHTML = `
+                <div class="card-empty">
+                    ไม่สามารถโหลดข้อมูลได้
+                </div>
             `;
 
             count.textContent = "0";
